@@ -2,7 +2,7 @@
 
 Source: `online_retail_II.xlsx`, sheets "Year 2009-2010" and "Year 2010-2011". The raw data is never modified. Code: `prep/01_rules.sql`, which reads the staging table `stg_raw_lines`.
 
-Each row gets at most one reason, assigned in the order R1 to R4.
+Each row gets at most one reason, assigned in the order R1 to R5.
 
 | Rule | What it matches | Decision | Why | Rows | GBP |
 | --- | --- | --- | --- | --- | --- |
@@ -10,6 +10,7 @@ Each row gets at most one reason, assigned in the order R1 to R4.
 | R2 | Second and later copies of an identical line | Quarantine | May be an error or a real repeat; there is no line number to tell | 11,812 | 54,228.42 |
 | R3 | Negative price | Quarantine | Bad-debt adjustments, not sales | 5 | -158,676.14 |
 | R4 | Price equal to 0 | Quarantine | No sale value | 6,014 | 0.00 |
+| R5 | Missing price | Quarantine | Guard for future batches; a missing price would otherwise pass R3 and R4 | 0 | 0.00 |
 
 ## Reconciliation
 
