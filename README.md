@@ -21,9 +21,26 @@ BI and Visual Analytics final project, CSDS M2 INT, ESILV 2026-2027.
 
 3. Download the dataset from the UCI page above, unzip it, and save the workbook as `data/raw/online_retail_II.xlsx`.
 
-## Status
+## Run the preparation
 
-The preparation pipeline is added in the next pull requests. Run instructions and control figures will be added here with it.
+From the repository root, after setup:
+
+```bash
+python prep/run.py data/raw/online_retail_II.xlsx
+```
+
+It loads both sheets into `data/out/retail_dw.duckdb`, applies the rules in `docs/preparation_rules.md`, writes CSV reports to `data/out/` and stops with an error if a check fails.
+
+### Expected control figures
+
+| Item | Rows | GBP |
+| --- | --- | --- |
+| Rows read | 1,067,371 | 19,287,250.57 |
+| Rows set aside | 40,354 | 273,040.73 |
+| Rows delivered | 1,027,017 | 19,014,209.84 |
+| Gap | 0 | 0.00 |
+
+`provisional_delivered.csv` is provisional: description and country mapping are not applied yet.
 
 ## Folder layout
 
